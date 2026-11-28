@@ -1,37 +1,28 @@
-const CACHE_NAME = 'portfolio-cache-v4';
+const CACHE_NAME = 'portfolio-cache-v7';
+// Paths are relative to this file so the cache works under /Profile/ on GitHub Pages
 const urlsToCache = [
-    '/',
-    '/index.html',
-    '/css/custom.css',
-    '/js/main.js',
-    '/images/Profile.png',
-    '/images/about-me1.png',
-    '/images/bg_1.jpg',
-    '/images/Inventory.jpg',
-    '/images/loc.png',
-    '/images/proj_1.jpg',
-    '/images/proj_2.jpg',
-    '/images/proj_3.jpg',
-    '/images/icons/arcgis.png',
-    '/images/icons/excel.png',
-    '/images/icons/python.png',
-    '/images/icons/qgis.png',
-    '/images/icons/terrset.png',
-    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
-    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js',
-    'https://unpkg.com/aos@2.3.1/dist/aos.js',
-    'https://unpkg.com/aos@2.3.1/dist/aos.css',
-    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css'
+    './',
+    './index.html',
+    './html/projects.html',
+    './html/about.html',
+    './html/experience.html',
+    './html/contact.html',
+    './css/sheet.css',
+    './js/sheet.js',
+    './fonts/old-standard-tt-400-latin.woff2',
+    './fonts/old-standard-tt-400-italic-latin.woff2',
+    './fonts/barlow-400-latin.woff2',
+    './fonts/barlow-600-latin.woff2',
+    './fonts/barlow-condensed-600-latin.woff2'
 ];
 
 // Install event - cache assets
 self.addEventListener('install', event => {
+    // Take over as soon as installed, so a cache bump reaches visitors on their next load
+    self.skipWaiting();
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('Cache opened successfully');
-                return cache.addAll(urlsToCache);
-            })
+            .then(cache => cache.addAll(urlsToCache))
             .catch(error => {
                 console.error('Cache installation failed:', error);
             })
@@ -40,6 +31,28 @@ self.addEventListener('install', event => {
 
 // Fetch event - serve from cache, fallback to network
 self.addEventListener('fetch', event => {
+    // Pages go to the network first, so content edits show up without a cache bump;
+    // the cached copy is only the offline fallback
+    if (event.request.mode === 'navigate') {
+        event.respondWith(
+            fetch(event.request)
+                .then(response => {
+                    if (response.ok) {
+                        const responseToCache = response.clone();
+
+                        caches.open(CACHE_NAME)
+                            .then(cache => {
+                                cache.put(event.request, responseToCache);
+                            });
+                    }
+
+                    return response;
+                })
+                .catch(() => caches.match(event.request))
+        );
+        return;
+    }
+
     event.respondWith(
         caches.match(event.request)
             .then(response => {
