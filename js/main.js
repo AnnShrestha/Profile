@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Typing animation
     const texts = [
+        'Senior GIS Administrator',
         'GIS Analyst',
         'Spatial Analyst',
         'Remote Sensing Expert',
