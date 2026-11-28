@@ -1,220 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>GIS Projects - Annan Shrestha | Portfolio</title>
+    <title>Work - Annan Shrestha | GIS Projects and Maps</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Annan Shrestha - Featured GIS and Remote Sensing Projects">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://annshrestha.github.io/Profile/html/projects.html">
-    <meta property="og:title" content="GIS Projects - Annan Shrestha | Portfolio">
-    <meta property="og:description" content="Soil erosion mapping, habitat modeling, flood risk assessment, and multi-hazard mapping projects using ArcGIS, Python, and remote sensing.">
-    <meta property="og:image" content="https://annshrestha.github.io/Profile/images/proj_1.jpg">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="GIS Projects - Annan Shrestha | Portfolio">
-    <meta property="twitter:description" content="Soil erosion mapping, habitat modeling, flood risk assessment, and multi-hazard mapping projects.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗺️%3C/text%3E%3C/svg%3E">
-    <meta name="theme-color" content="#2563eb">
-    
-    <!-- External CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/custom.css">
-    <link rel="stylesheet" href="../css/print.css" media="print">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Annan Shrestha - GIS projects, maps and interactive web maps">
+    <meta name="author" content="Annan Shrestha">
+    <meta name="theme-color" content="#f3f0e6">
+    <link rel="canonical" href="https://annshrestha.github.io/Profile/html/projects.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f0e6'/%3E%3Crect x='5.5' y='5.5' width='21' height='21' fill='none' stroke='%231a1a1a' stroke-width='3'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23a8327a'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" media="print" onload="this.media='all'">
+    <link rel="preload" href="../fonts/old-standard-tt-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/sheet.css">
 </head>
 <body>
-    <!-- Enhanced Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glassmorphism-nav" id="mainNav" role="navigation" aria-label="Main navigation">
-        <div class="container">
-            <a class="navbar-brand" href="../index.html">
-                <span class="brand-text">Annan Shrestha</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="education.html">Education</a></li>
-                    <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="maps.html">Maps</a></li>
-                    <li class="nav-item"><a class="nav-link" href="certifications.html">Certifications</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#sheet">Skip to main content</a>
 
-    <!-- Main Content -->
-    <main id="main-content">
-        <!-- Projects Section -->
-        <section id="projects" class="section-padding bg-light" style="padding-top: 120px;">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12 text-center mb-4" data-aos="fade-up">
-                        <h2 class="section-title">Featured Projects</h2>
-                        <div class="section-divider"></div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-12 text-center mb-4" data-aos="fade-up">
-                        <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
-                            <button type="button" class="project-filter-btn active" data-filter="all">All</button>
-                            <button type="button" class="project-filter-btn" data-filter="environmental">Environmental</button>
-                            <button type="button" class="project-filter-btn" data-filter="wildlife">Wildlife</button>
-                            <button type="button" class="project-filter-btn" data-filter="hazard">Hazard &amp; Risk</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="row" id="projects-grid">
-                    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-category="environmental">
-                        <div class="project-card">
-                            <div class="project-image">
-                                <img src="../images/proj_1.jpg" alt="Soil erosion mapping using RUSLE method in Bagmati Province, Nepal showing erosion rates" loading="lazy">
-                                <div class="project-overlay">
-                                    <a href="https://github.com/AnnShrestha/Soil_erosion_Bagmati-Province" class="project-link" target="_blank" rel="noopener" aria-label="View Soil Erosion Mapping project">
-                                        <i class="fas fa-link"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-content">
-                                <h4>Soil Erosion Mapping</h4>
-                                <p>Analyzed soil erosion rate of districts in Bagmati Province using RUSLE Method</p>
-                                <div class="project-tags">
-                                    <span class="tag">GIS Analysis</span>
-                                    <span class="tag">RUSLE</span>
-                                    <span class="tag">Environmental</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-category="wildlife">
-                        <div class="project-card">
-                            <div class="project-image">
-                                <img src="../images/proj_2.jpg" alt="African elephant habitat suitability model in Tarangire National Park using GPS tracking data" loading="lazy">
-                                <div class="project-overlay">
-                                    <a href="https://github.com/AnnShrestha/Habitat_Suitability" class="project-link" target="_blank" rel="noopener" aria-label="View Habitat Suitability project">
-                                        <i class="fas fa-link"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-content">
-                                <h4>African Elephant Habitat Modeling</h4>
-                                <p>Modeled habitat preferences in Tarangire National Park using GPS collar data</p>
-                                <div class="project-tags">
-                                    <span class="tag">Spatial Analysis</span>
-                                    <span class="tag">Wildlife</span>
-                                    <span class="tag">GPS Data</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-category="hazard">
-                        <div class="project-card">
-                            <div class="project-image">
-                                <img src="../images/proj_3.jpg" alt="Flood overland flow modeling and risk assessment map for West Rapti Basin" loading="lazy">
-                                <div class="project-overlay">
-                                    <a href="https://github.com/AnnShrestha/Flood_overland_FLow_Modelling" class="project-link" target="_blank" rel="noopener" aria-label="View Flood Modeling project">
-                                        <i class="fas fa-link"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-content">
-                                <h4>Flood/Overland Flow Modeling</h4>
-                                <p>Created flood hazard maps for West Rapti Basin and identified vulnerable communities</p>
-                                <div class="project-tags">
-                                    <span class="tag">Hydrology</span>
-                                    <span class="tag">Risk Assessment</span>
-                                    <span class="tag">Modeling</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-category="hazard">
-                        <div class="project-card">
-                            <div class="project-image">
-                                <img src="../images/Inventory.jpg" alt="Multi-hazard risk assessment and mapping for Sindhupalchowk District, Nepal" loading="lazy">
-                                <div class="project-overlay">
-                                    <a href="https://github.com/AnnShrestha/Multihazard-Assessment-and-Risk-Mapping-in-Sindhupalchowk-District" class="project-link" target="_blank" rel="noopener" aria-label="View Multi-hazard Mapping project">
-                                        <i class="fas fa-link"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-content">
-                                <h4>Multi-hazard and Risk Mapping</h4>
-                                <p>Conducted multi-hazard risk assessments and developed risk maps for the Sindhupalchowk District</p>
-                                <div class="project-tags">
-                                    <span class="tag">Spatial Analysis</span>
-                                    <span class="tag">Risk Assessment</span>
-                                    <span class="tag">Mapping</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-12 text-center mt-4">
-                        <a href="https://github.com/AnnShrestha" class="btn btn-primary" target="_blank" rel="noopener">
-                            <i class="fab fa-github me-2"></i>View More on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <header class="collar-top">
+        <p class="sheet-title"><a href="../index.html">Annan Shrestha</a></p>
+        <p class="series label">Senior GIS Administrator<br>Metropolitan Area Planning Council</p>
+        <nav class="nav" aria-label="Main">
+            <a aria-current="page" href="../html/projects.html">Work</a>
+            <a href="../html/about.html">About</a>
+            <a href="../html/experience.html">Experience</a>
+            <a class="nav-contact" href="../html/contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main id="sheet" class="neat">
+        <header class="sheet-head">
+            <h1>Work</h1>
+            <p>Ten pieces of spatial analysis, cartographic design and web mapping. Open any map to pan and zoom the full sheet.</p>
+        </header>
+
+        <div class="filters" data-filters role="group" aria-label="Filter work by type">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="key-hazard" data-filter="hazard" aria-pressed="false">Hazard and risk</button>
+            <button type="button" class="key-environment" data-filter="environment" aria-pressed="false">Environment</button>
+            <button type="button" class="key-cartography" data-filter="cartography" aria-pressed="false">Cartography</button>
+            <button type="button" data-filter="web" aria-pressed="false">Web maps</button>
+        </div>
+
+        <div class="works">
+                <article class="work" id="peru-wildfire" data-cat="hazard">
+                    <a class="work-fig" href="../images/maps/peru-wildfire-2021-24-lg.webp" data-sheet="Peru Wildfire, 2021&ndash;2024" data-size="2545x3600">
+                        <img src="../images/maps/peru-wildfire-2021-24.webp" width="990" height="1400" alt="Map of Peru showing wildfire burned area for the selected period in red over satellite imagery, with protected areas, communities, rivers and roads, and three inset enlargements" fetchpriority="high">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <fieldset class="periods" data-periods="../images/maps/peru-wildfire-">
+                        <legend class="vh">Peru wildfire period</legend>
+                        <label><input type="radio" name="peru-period" value="2001-05" data-label="2001&ndash;2005"><span>2001&ndash;05</span></label>
+                        <label><input type="radio" name="peru-period" value="2006-10" data-label="2006&ndash;2010"><span>2006&ndash;10</span></label>
+                        <label><input type="radio" name="peru-period" value="2011-15" data-label="2011&ndash;2015"><span>2011&ndash;15</span></label>
+                        <label><input type="radio" name="peru-period" value="2016-20" data-label="2016&ndash;2020"><span>2016&ndash;20</span></label>
+                        <label><input type="radio" name="peru-period" value="2021-24" data-label="2021&ndash;2024" checked><span>2021&ndash;24</span></label>
+                    </fieldset>
+                    <h2>Peru Wildfire, 2001&ndash;2024</h2>
+                    <p class="work-place">Peru</p>
+                    <p class="work-tags label keyed key-hazard">Temporal analysis &middot; Wildfire &middot; Time series</p>
+                    <p>Temporal analysis of wildfire patterns and trends in Peru spanning 24 years across five time periods.</p>
+                </article>
+                <article class="work" id="landslide-susceptibility" data-cat="hazard">
+                    <a class="work-fig" href="../images/maps/landslide-susceptibility-lg.webp" data-sheet="Landslide Susceptibility Map" data-size="3600x2547">
+                        <img src="../images/maps/landslide-susceptibility.webp" width="1400" height="991" alt="Map of Sindhupalchowk District classed by landslide susceptibility from low to very high, with two inset enlargements" loading="lazy" decoding="async">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <h2>Landslide Susceptibility Map</h2>
+                    <p class="work-place">Sindhupalchowk District, Nepal</p>
+                    <p class="work-tags label keyed key-hazard">Risk analysis &middot; Hazard mapping</p>
+                    <p>Risk assessment map showing landslide-prone areas.</p>
+                </article>
+                <article class="work" id="flood-west-rapti" data-cat="hazard">
+                    <a class="work-fig" href="../images/maps/flood-west-rapti.webp" data-sheet="Flood/Overland Flow Modeling" data-size="1142x807">
+                        <img src="../images/maps/flood-west-rapti.webp" width="1142" height="807" alt="Flood depth along the Rapti River for a 50-year return period, in blue over satellite imagery, with a watershed inset" loading="lazy" decoding="async">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <h2>Flood/Overland Flow Modeling</h2>
+                    <p class="work-place">West Rapti Basin, Nepal</p>
+                    <p class="work-tags label keyed key-hazard">Hydrology &middot; Risk assessment &middot; Modeling</p>
+                    <p>Created flood hazard maps for West Rapti Basin and identified vulnerable communities.</p>
+                    <p><a class="text-link" href="https://github.com/AnnShrestha/Flood_overland_FLow_Modelling" target="_blank" rel="noopener">Code on GitHub<span class="vh">: Flood/Overland Flow Modeling</span></a></p>
+                </article>
+                <article class="work" id="disaster-resilience-rwanda" data-cat="hazard">
+                    <a class="work-fig" href="../images/maps/disaster-resilience-rwanda-lg.webp" data-sheet="Displacement Natural Disaster Resilience Index" data-size="3600x2546">
+                        <img src="../images/maps/disaster-resilience-rwanda.webp" width="1400" height="990" alt="Map of Rwanda shaded from red for lower to green for higher disaster resilience, with towns, settlements and provinces labelled" loading="lazy" decoding="async">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <h2>Displacement Natural Disaster Resilience Index</h2>
+                    <p class="work-place">Rwanda</p>
+                    <p class="work-tags label keyed key-hazard">Demographics &middot; Disaster analysis</p>
+                    <p>Disaster resilience index for Rwanda, scored from 1 (lower resilience) to 10 (higher resilience).</p>
+                </article>
+                <article class="work" id="soil-erosion-bagmati" data-cat="environment">
+                    <a class="work-fig" href="../images/maps/soil-erosion-bagmati-lg.webp" data-sheet="Soil Erosion Mapping" data-size="3600x2546">
+                        <img src="../images/maps/soil-erosion-bagmati.webp" width="1400" height="990" alt="Map of Bagmati Province, Nepal, classed by estimated soil erosion in tonnes per hectare per year, from green for low to red for high" loading="lazy" decoding="async">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <h2>Soil Erosion Mapping</h2>
+                    <p class="work-place">Bagmati Province, Nepal</p>
+                    <p class="work-tags label keyed key-environment">GIS analysis &middot; RUSLE &middot; Environmental</p>
+                    <p>Analyzed soil erosion rate of districts in Bagmati Province using RUSLE Method.</p>
+                    <p><a class="text-link" href="https://github.com/AnnShrestha/Soil_erosion_Bagmati-Province" target="_blank" rel="noopener">Code on GitHub<span class="vh">: Soil Erosion Mapping</span></a></p>
+                </article>
+                <article class="work work-plain" id="elephant-habitat" data-cat="environment">
+                    <h2>African Elephant Habitat Modeling</h2>
+                    <p class="work-place">Tarangire National Park</p>
+                    <p class="work-tags label keyed key-environment">Spatial analysis &middot; Wildlife &middot; GPS data</p>
+                    <p>Modeled habitat preferences in Tarangire National Park using GPS collar data.</p>
+                    <p><a class="text-link" href="https://github.com/AnnShrestha/Habitat_Suitability" target="_blank" rel="noopener">Code on GitHub<span class="vh">: African Elephant Habitat Modeling</span></a></p>
+                </article>
+                <article class="work" id="peaks-of-nepal" data-cat="cartography">
+                    <a class="work-fig" href="../images/maps/peaks-of-nepal-lg.webp" data-sheet="Peaks of Nepal" data-size="3600x2025">
+                        <img src="../images/maps/peaks-of-nepal.webp" width="1400" height="788" alt="Poster of four shaded-relief terrain tiles for Mount Everest, Makalu, Kangchenjunga and Dhaulagiri, each with a short description" loading="lazy" decoding="async">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <h2>Peaks of Nepal</h2>
+                    <p class="work-place">Everest, Makalu, Kangchenjunga, Dhaulagiri</p>
+                    <p class="work-tags label keyed key-cartography">Topography &middot; Cartography</p>
+                    <p>Topographic visualization of major mountain peaks in Nepal.</p>
+                </article>
+                <article class="work" id="cartographic-labeling" data-cat="cartography">
+                    <a class="work-fig" href="../images/maps/label-placement-new-york-lg.webp" data-sheet="Cartographic Labeling" data-size="2782x3600">
+                        <img src="../images/maps/label-placement-new-york.webp" width="1082" height="1400" alt="Street map of Manhattan and the New Jersey shore with labelled streets, parks, rivers and tunnels" loading="lazy" decoding="async">
+                        <span class="work-open label">Open sheet <span>Pan and zoom</span></span>
+                    </a>
+                    <h2>Cartographic Labeling</h2>
+                    <p class="work-place">New York</p>
+                    <p class="work-tags label keyed key-cartography">Cartography &middot; Design</p>
+                    <p>Professional map labeling and annotation techniques.</p>
+                </article>
+                <article class="work work-plain" id="wachusett-reservoir-explorer" data-cat="web">
+                    <h2>Wachusett Reservoir Explorer</h2>
+                    <p class="work-place">Central Massachusetts</p>
+                    <p class="work-tags label keyed key-web">Web map &middot; Watershed &middot; Interactive</p>
+                    <p>Interactive web map exploring the Wachusett Reservoir watershed &mdash; water supply infrastructure, land cover, and surrounding protected lands in central Massachusetts.</p>
+                    <p><a class="text-link" href="https://wachusett-reservoir-explorer.vercel.app/" target="_blank" rel="noopener">Open the live map<span class="vh">: Wachusett Reservoir Explorer</span></a></p>
+                </article>
+                <article class="work work-plain" id="shortest-path-finder" data-cat="web">
+                    <h2>Shortest Path Finder</h2>
+                    <p class="work-place">Road networks</p>
+                    <p class="work-tags label keyed key-web">Network analysis &middot; Routing &middot; Web GIS</p>
+                    <p>Web-based spatial tool for finding optimal routes across road networks using graph-based shortest-path algorithms, built for interactive geographic exploration.</p>
+                    <p><a class="text-link" href="https://github.com/AnnShrestha/Shortest_Path_Finder" target="_blank" rel="noopener">View the code on GitHub<span class="vh">: Shortest Path Finder</span></a></p>
+                </article>
+        </div>
+
+        <p class="works-more"><a class="text-link" href="https://github.com/AnnShrestha" target="_blank" rel="noopener">View more on GitHub</a></p>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <div class="social-links mb-3">
-                        <a href="https://linkedin.com/in/annan-shrestha" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/AnnShrestha" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://facebook.com/dial.annan" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="https://instagram.com/annanstha" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    </div>
-                    <p class="mb-0">&copy; 2026 Annan Shrestha. All rights reserved. | Senior GIS Administrator</p>
-                </div>
-            </div>
+    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+        <div class="viewer-head">
+            <h2 id="viewer-title" data-viewer-title></h2>
+            <form method="dialog"><button class="btn btn-line">Close</button></form>
         </div>
+        <div class="viewer-map" id="viewer-map" role="region" aria-label="Map sheet"></div>
+        <p class="viewer-hint label">Drag to pan. Scroll, pinch or use the plus and minus buttons to zoom.</p>
+    </dialog>
+
+    <footer class="collar-foot">
+        <nav class="adjoining label" aria-label="Index to sheets">
+            <a href="../index.html">Index</a>
+            <a aria-current="page" href="../html/projects.html">Work</a>
+            <a href="../html/about.html">About</a>
+            <a href="../html/experience.html">Experience</a>
+            <a href="../html/contact.html">Contact</a>
+        </nav>
+        <p class="credits label">
+            <span>&copy; 2026 Annan Shrestha</span>
+            <a href="https://linkedin.com/in/annan-shrestha" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/AnnShrestha" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:annanshrestha1@gmail.com">Email</a>
+        </p>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Fast AOS initialization
-        AOS.init({
-            duration: 400,
-            once: true,
-            offset: 50,
-            delay: 0
-        });
-
-        // Project category filter
-        document.querySelectorAll('.project-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelector('.project-filter-btn.active').classList.remove('active');
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-                document.querySelectorAll('#projects-grid > [data-category]').forEach(card => {
-                    card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
-                });
-            });
-        });
-    </script>
-    <script src="../js/main.js"></script>
+    <script src="../js/sheet.js"></script>
+    <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </body>
 </html>
-
