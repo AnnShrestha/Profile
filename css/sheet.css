@@ -1,0 +1,1472 @@
+/* ==========================================================================
+   Survey Sheet
+   Every page is one sheet of a survey series: the work sits inside the
+   neatline, everything else lives in the collar around it.
+
+   1. Fonts           6. Bottom collar     11. Rows (experience, education)
+   2. Tokens          7. Bands             12. Contact form
+   3. Base            8. Sheet panes       13. Footer collar
+   4. Top collar      9. Work catalogue    14. Small screens
+   5. Neatline       10. Sheet viewer      15. Print and reduced motion
+   ========================================================================== */
+
+/* 1. Fonts
+   ========================================================================== */
+@font-face {
+    font-family: "Old Standard TT";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/old-standard-tt-400-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Old Standard TT";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/old-standard-tt-400-italic-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: Barlow;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/barlow-400-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: Barlow;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/barlow-600-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/barlow-condensed-600-latin.woff2") format("woff2");
+}
+
+/* 2. Tokens
+   ========================================================================== */
+:root {
+    /* Sheet paper and the survey inks */
+    --paper: #f3f0e6;
+    --paper-lift: #fbf9f2;     /* hover, form fields, figure grounds */
+    --ink: #1a1a1a;
+    --ink-soft: #4a473f;       /* secondary text, tinted from the paper */
+    --brown: #9c5b2e;          /* contour: hazard and risk */
+    --blue: #1f6fa8;           /* hydrography: place names */
+    --green: #476f33;          /* vegetation: environment */
+    --wood: #d6e2c3;           /* woodland tint */
+    --water: #cfe2ec;          /* water tint */
+    --purple: #a8327a;         /* revision overprint: the contact action only */
+    --purple-deep: #862562;
+
+    --serif: "Old Standard TT", Georgia, "Times New Roman", serif;
+    --sans: Barlow, "Segoe UI", system-ui, sans-serif;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+    --gutter: clamp(0.75rem, 4vw, 3.5rem);
+    --pad: clamp(1rem, 4vw, 3rem);
+    --rule: 3px;
+    --measure: 60ch;
+}
+
+/* 3. Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--ink) var(--paper);
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 var(--sans);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0 0 1em;
+    max-width: var(--measure);
+    text-wrap: pretty;
+}
+
+ul,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* A lone text link takes a 44px target without moving its line or its focus ring */
+.sheet-title a,
+.catalogue a,
+.imprint-mail,
+.contact-mail,
+.works-more a {
+    position: relative;
+}
+
+.sheet-title a::after,
+.catalogue a::after,
+.imprint-mail::after,
+.contact-mail::after,
+.works-more a::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 44px;
+    transform: translateY(-50%);
+}
+
+/* These two have other targets close beneath them, so theirs grows upward only */
+.catalogue a::after,
+.contact-mail::after {
+    top: auto;
+    bottom: 0;
+    transform: none;
+}
+
+::selection {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Collar lettering: condensed capitals */
+.label {
+    font: 600 0.8125rem/1.3 var(--cond);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-120%);
+}
+
+.skip:focus {
+    transform: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border: 0;
+    background: var(--purple);
+    color: var(--paper);
+    font: 600 1.125rem/1 var(--cond);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.btn:hover {
+    background: var(--purple-deep);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-paper {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.btn-paper:hover {
+    background: var(--paper-lift);
+}
+
+.btn-line {
+    border: 1px solid var(--ink);
+    background: none;
+    color: var(--ink);
+}
+
+.btn-line:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* 4. Top collar
+   ========================================================================== */
+.collar-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "series title nav";
+    align-items: end;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem var(--gutter) 0;
+}
+
+.sheet-title {
+    grid-area: title;
+    max-width: none;
+    margin: 0;
+    font: 400 clamp(1.5rem, 2.8vw, 2.5rem)/1 var(--serif);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.sheet-title a {
+    text-decoration: none;
+}
+
+.series {
+    grid-area: series;
+    margin: 0;
+}
+
+.nav {
+    grid-area: nav;
+    justify-self: end;
+    display: flex;
+    gap: 0.25rem;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border-bottom: 2px solid transparent;
+    font: 600 0.9375rem/1 var(--cond);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+    border-bottom-color: var(--ink);
+}
+
+.nav .nav-contact {
+    background: var(--purple);
+    color: var(--paper);
+}
+
+.nav .nav-contact:hover {
+    background: var(--purple-deep);
+}
+
+/* 5. Neatline
+   ========================================================================== */
+.neat {
+    position: relative;
+    margin: 1.25rem var(--gutter) 0;
+    border: var(--rule) solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: 6px;
+}
+
+/* Tick marks along the top and left edges of the frame */
+.neat::before,
+.neat::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+.neat::before {
+    top: -13px;
+    right: 0;
+    left: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 5rem);
+}
+
+.neat::after {
+    top: 0;
+    bottom: 0;
+    left: -13px;
+    width: 6px;
+    background: repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px 5rem);
+}
+
+main.neat {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Index sheet: five maps as adjoining quadrangles */
+.mosaic {
+    display: grid;
+    grid-template-columns: minmax(0, 30fr) minmax(0, 35fr) minmax(0, 35fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: clamp(30rem, calc(100svh - 13.75rem), 60rem);
+}
+
+.quad {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.875rem 0.875rem 0.625rem;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.quad:nth-child(1) {
+    grid-row: 1 / 3;
+}
+
+.quad:nth-child(3),
+.quad:nth-child(5) {
+    border-right: 0;
+}
+
+.quad:nth-child(1),
+.quad:nth-child(4),
+.quad:nth-child(5) {
+    border-bottom: 0;
+}
+
+.quad img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.quad-name,
+.quad-kind {
+    display: block;
+}
+
+.quad-name {
+    color: var(--blue);
+    font: italic 400 clamp(1.125rem, 1.6vw, 1.5rem)/1.15 var(--serif);
+}
+
+.quad-kind {
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+}
+
+.quad:hover {
+    background: var(--paper-lift);
+}
+
+.quad:hover .quad-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.quad:focus-visible {
+    outline-offset: -6px;
+}
+
+/* 6. Bottom collar
+   ========================================================================== */
+.collar-bot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 1.5rem var(--gutter) 1.5rem;
+}
+
+.catalogue {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+/* Scale-bar style count of sheets shown */
+.cat-bar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    width: 9rem;
+    height: 0.625rem;
+    border: 1px solid var(--ink);
+}
+
+.cat-bar i + i {
+    border-left: 1px solid var(--ink);
+}
+
+.cat-bar i:nth-child(-n + 5) {
+    background: var(--ink);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+
+.legend a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.legend a::before,
+.filters button::before,
+.keyed::before {
+    content: "";
+    flex: none;
+    width: 1.25rem;
+    height: 4px;
+    background: var(--key, var(--ink));
+}
+
+/* The same key line on a caption ties that sheet back to the legend */
+.keyed {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.keyed::before {
+    margin-top: 0.5em;
+}
+
+.legend a:hover {
+    text-decoration: underline;
+}
+
+.key-hazard {
+    --key: var(--brown);
+}
+
+.key-environment {
+    --key: var(--green);
+}
+
+.key-cartography {
+    --key: var(--blue);
+}
+
+.imprint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    max-width: none;
+    margin: 0;
+}
+
+.imprint-mail {
+    font: italic 400 1.125rem/1.2 var(--serif);
+}
+
+/* 7. Bands
+   ========================================================================== */
+.band {
+    padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+}
+
+.band h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+}
+
+.band-water {
+    border-block: 1px solid var(--ink);
+    background: var(--water);
+}
+
+.duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+}
+
+.entry h3 {
+    margin-bottom: 0.375rem;
+    font-size: 1.75rem;
+    font-style: italic;
+}
+
+.entry .label {
+    margin-bottom: 0.875rem;
+}
+
+.entry > :last-child {
+    margin-bottom: 0;
+}
+
+.text-link {
+    font-weight: 600;
+}
+
+.who {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.625rem 1.5rem;
+}
+
+/* Beside running text the list is ruled off like a margin note */
+.who .facts {
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--ink);
+}
+
+.facts dt {
+    padding-top: 0.2rem;
+    color: var(--ink-soft);
+    font: 600 0.8125rem/1.3 var(--cond);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.facts dd {
+    overflow-wrap: anywhere;
+}
+
+.link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    max-width: none;
+    margin: 1.5rem 0 0;
+}
+
+.link-row a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* Purple overprint: the one place the contact action owns the page */
+.band-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 6vw, 5rem);
+    align-items: end;
+    background: var(--purple);
+    color: var(--paper);
+}
+
+.band-contact h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+.band-contact p {
+    max-width: 44ch;
+    margin-bottom: 0;
+    font-size: 1.25rem;
+}
+
+/* The address and the actions answer the invitation from the right-hand column */
+.contact-mail {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    font: italic 400 clamp(1.5rem, 3vw, 2.5rem)/1.2 var(--serif);
+    overflow-wrap: anywhere;
+}
+
+.band-contact .link-row {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+}
+
+.band-contact ::selection {
+    background: var(--paper);
+    color: var(--purple);
+}
+
+.band-contact :focus-visible {
+    outline-color: var(--paper);
+}
+
+/* 8. Sheet panes (inner pages)
+   ========================================================================== */
+.sheet-head,
+.pane {
+    padding: clamp(1.5rem, 4vw, 3rem) var(--pad);
+}
+
+.sheet-head {
+    border-bottom: 1px solid var(--ink);
+}
+
+.sheet-head h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.sheet-head p {
+    max-width: 52ch;
+    margin: 0.875rem 0 0;
+    font-size: 1.1875rem;
+}
+
+.pane + .pane {
+    border-top: 1px solid var(--ink);
+}
+
+.pane h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.note {
+    color: var(--ink-soft);
+}
+
+/* Ruled tables: the dense, tabular setting of a sheet's marginal notes */
+.sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.sheet-table th,
+.sheet-table td {
+    padding: 0.875rem 1.5rem 0.875rem 0;
+    border-top: 1px solid var(--ink);
+    font-weight: 400;
+    vertical-align: baseline;
+}
+
+.sheet-table tr > :last-child {
+    padding-right: 0;
+}
+
+.sheet-table thead th {
+    padding-top: 0;
+    border-top: 0;
+    color: var(--ink-soft);
+    font: 600 0.8125rem/1.3 var(--cond);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.sheet-table th[scope="row"] {
+    font: 400 1.375rem/1.3 var(--serif);
+}
+
+.sheet-table .label {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sheet-table .issuer {
+    color: var(--blue);
+    font: italic 400 1.125rem/1.35 var(--serif);
+}
+
+.skills-table th[scope="row"] {
+    width: 16rem;
+}
+
+.certs-table th[scope="row"] {
+    width: 38%;
+}
+
+/* 9. Work catalogue
+   ========================================================================== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem var(--pad);
+    border-bottom: 1px solid var(--ink);
+}
+
+.filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font: 600 0.875rem/1 var(--cond);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.filters button:hover {
+    background: var(--paper-lift);
+}
+
+.filters button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.filters button[aria-pressed="true"]::before {
+    background: currentColor;
+}
+
+.works {
+    columns: 2;
+    column-gap: 0;
+    column-rule: 1px solid var(--ink);
+}
+
+.work {
+    break-inside: avoid;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--ink);
+}
+
+.work[data-cat="web"] {
+    background: var(--water);
+}
+
+.work-plain[data-cat="environment"] {
+    background: var(--wood);
+}
+
+.work-fig {
+    display: block;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--ink);
+    background: var(--paper-lift);
+    text-decoration: none;
+}
+
+.work-fig img {
+    width: 100%;
+}
+
+.work-open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--ink);
+    transition: background-color 0.15s;
+}
+
+.work-open span {
+    color: var(--ink-soft);
+}
+
+.work-fig:hover .work-open {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.work-fig:hover .work-open span {
+    color: inherit;
+}
+
+/* Period stepper for the Peru series */
+.periods {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: -1.25rem 0 1.25rem;
+    padding: 0;
+    border: 0;
+}
+
+.periods label {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0.625rem 0.25rem;
+    border: 1px solid var(--ink);
+    border-top: 0;
+    font: 600 0.875rem/1 var(--cond);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.periods label + label {
+    border-left: 0;
+}
+
+.periods input {
+    position: absolute;
+    opacity: 0;
+}
+
+.periods label:hover {
+    background: var(--paper-lift);
+}
+
+.periods label:has(input:checked) {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.periods label:has(input:focus-visible) {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.work h2 {
+    font-size: 1.75rem;
+}
+
+.work-place {
+    margin: 0.25rem 0 0;
+    color: var(--blue);
+    font: italic 400 1.1875rem/1.35 var(--serif);
+}
+
+.work[data-cat="web"] .work-place,
+.work-plain .work-place {
+    color: var(--ink);
+}
+
+.work-tags {
+    margin: 0.75rem 0;
+    color: var(--ink-soft);
+}
+
+/* On a tinted field the lettering stays in full ink */
+.work[data-cat="web"] .work-tags,
+.work-plain .work-tags {
+    color: var(--ink);
+}
+
+.work p:last-child {
+    margin-bottom: 0;
+}
+
+.works-more {
+    max-width: none;
+    margin: 0;
+    padding: 1.25rem var(--pad);
+}
+
+/* 10. Sheet viewer
+   ========================================================================== */
+.viewer {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: clamp(0.5rem, 2vw, 1.5rem);
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    animation: unfold 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.viewer::backdrop {
+    background: var(--ink);
+}
+
+/* The sheet opens from its centre fold */
+@keyframes unfold {
+    from {
+        clip-path: inset(0 50% 0 50%);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.viewer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.viewer-head h2 {
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-style: italic;
+}
+
+.viewer-map {
+    min-height: 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper-lift);
+}
+
+.viewer-hint {
+    max-width: none;
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+/* Leaflet controls redrawn in the sheet's own linework */
+.viewer .leaflet-container {
+    background: var(--paper-lift);
+    font: inherit;
+}
+
+.viewer .leaflet-bar {
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.viewer .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    border-bottom-color: var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.5rem/44px var(--sans);
+}
+
+/* Leaflet rounds the end cells with a heavier selector on touch screens */
+.viewer .leaflet-bar a:first-child,
+.viewer .leaflet-bar a:last-child {
+    border-radius: 0;
+}
+
+.viewer .leaflet-bar a:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.viewer .leaflet-bar a.leaflet-disabled {
+    background: var(--paper-lift);
+    color: var(--ink-soft);
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* 11. Rows (experience, education)
+   ========================================================================== */
+.row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--ink);
+}
+
+.row:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.row:last-of-type {
+    padding-bottom: 0;
+}
+
+/* Heading, place and body run down the right; the date sits in the margin */
+.row > * {
+    grid-column: 2;
+}
+
+.row .row-when {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    max-width: none;
+    margin: 0;
+    padding-top: 0.45rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.row h2,
+.row h3 {
+    margin-bottom: 0;
+    font-size: 1.625rem;
+}
+
+.row-where {
+    max-width: none;
+    margin: 0.3rem 0 0;
+    color: var(--blue);
+    font: italic 400 1.1875rem/1.35 var(--serif);
+}
+
+.row-body {
+    margin-top: 0.875rem;
+}
+
+.row-body > :last-child {
+    margin-bottom: 0;
+}
+
+.row-body ul {
+    margin-bottom: 1em;
+}
+
+.row-body li {
+    position: relative;
+    max-width: var(--measure);
+    margin-bottom: 0.5rem;
+    padding-left: 1.375rem;
+}
+
+.row-body li::before {
+    content: "";
+    position: absolute;
+    top: 0.78em;
+    left: 0;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--ink);
+}
+
+.row-body .label {
+    margin: 1rem 0 0.25rem;
+    color: var(--ink-soft);
+}
+
+/* 12. Contact form
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+.field {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    margin-bottom: 1.125rem;
+}
+
+.field-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--paper-lift);
+    color: var(--ink);
+    font: inherit;
+}
+
+.field textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+.field ::placeholder {
+    color: #6b675c;
+    opacity: 1;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+    outline-offset: 0;
+}
+
+.field [aria-invalid="true"] {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 1px var(--brown);
+}
+
+.field-error {
+    margin: 0;
+    color: var(--brown);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.form-note {
+    margin: 1rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+}
+
+.form-status:not(:empty) {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--ink);
+    background: var(--wood);
+}
+
+/* 13. Footer collar
+   ========================================================================== */
+.collar-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: 2rem var(--gutter) 2.5rem;
+}
+
+/* Index to adjoining sheets: the current sheet is filled */
+.adjoining {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    border: 1px solid var(--ink);
+}
+
+.adjoining a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.adjoining a + a {
+    border-left: 1px solid var(--ink);
+}
+
+.adjoining a:hover {
+    background: var(--paper-lift);
+}
+
+.adjoining a[aria-current="page"] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    max-width: none;
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+.credits a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* 14. Small screens
+   ========================================================================== */
+@media (max-width: 74.99rem) {
+    /* The collar stacks: title, role, then the nav as one unbroken strip */
+    .collar-top {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "series" "nav";
+        justify-items: center;
+        padding-inline: 0;
+        text-align: center;
+    }
+
+    .sheet-title,
+    .series {
+        padding-inline: var(--gutter);
+    }
+
+    .nav {
+        justify-self: stretch;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 0.5rem;
+        border-block: 1px solid var(--ink);
+    }
+
+    .nav a {
+        min-height: 48px;
+        padding: 0 0.25rem;
+        border-bottom: 0;
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+    }
+
+    .nav a + a {
+        border-left: 1px solid var(--ink);
+    }
+
+    .nav a:hover {
+        background: var(--paper-lift);
+    }
+
+    .nav a[aria-current="page"],
+    .nav a[aria-current="page"]:hover {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    /* Capped by width as well, so an upright tablet does not stretch the quadrangles tall and empty */
+    .mosaic {
+        height: clamp(28rem, min(64svh, 60vw), 46rem);
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .neat {
+        outline-offset: 4px;
+    }
+
+    .neat::before,
+    .neat::after {
+        content: none;
+    }
+
+    /* Maps repack at full width instead of shrinking */
+    .mosaic {
+        display: block;
+        height: auto;
+    }
+
+    .quad {
+        border-right: 0;
+        border-bottom: 1px solid var(--ink);
+    }
+
+    .quad:nth-child(1),
+    .quad:nth-child(4) {
+        border-bottom: 1px solid var(--ink);
+    }
+
+    .quad img {
+        height: auto;
+    }
+
+    .duo,
+    .who,
+    .contact-grid,
+    .field-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .band-contact {
+        display: block;
+    }
+
+    .contact-mail {
+        display: inline-block;
+        margin: 1.25rem 0 1.5rem;
+    }
+
+    .works {
+        columns: 1;
+    }
+
+    .facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.125rem;
+    }
+
+    .facts dd {
+        margin-bottom: 0.75rem;
+    }
+
+    /* Tables restack: one ruled block per row, name first */
+    .sheet-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .sheet-table,
+    .sheet-table tbody {
+        display: block;
+    }
+
+    .sheet-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--ink);
+    }
+
+    .sheet-table tbody tr:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .sheet-table th,
+    .sheet-table td {
+        width: auto;
+        padding: 0;
+        border-top: 0;
+    }
+
+    .sheet-table th[scope="row"] {
+        order: -1;
+        width: auto;
+    }
+
+    .sheet-table td:empty {
+        display: none;
+    }
+
+    /* Dates drop beneath the heading they belong to */
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .row > *,
+    .row .row-when {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .row .row-when {
+        padding-top: 0.375rem;
+    }
+
+    .adjoining {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .adjoining a {
+        grid-column: span 2;
+        padding: 0 0.25rem;
+    }
+
+    .adjoining a:nth-child(n + 4) {
+        grid-column: span 3;
+        border-top: 1px solid var(--ink);
+    }
+
+    .adjoining a:nth-child(4) {
+        border-left: 0;
+    }
+
+    .imprint .btn,
+    .band-contact .btn {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* 15. Print and reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .skip,
+    .nav,
+    .filters,
+    .periods,
+    .work-open,
+    .adjoining,
+    .btn {
+        display: none;
+    }
+
+    .band-contact {
+        background: none;
+        color: var(--ink);
+    }
+
+    .works {
+        columns: 1;
+    }
+}
